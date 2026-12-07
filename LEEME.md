@@ -1,0 +1,42 @@
+# Calistenia en casa · versión Android
+
+Esta carpeta es tu app lista para convertirse en APK.
+
+- `www/index.html`: la app (funciona sin internet y guarda tus datos en el teléfono).
+- `assets/`: ícono y pantalla de inicio.
+- `.github/workflows/compilar-apk.yml`: instrucciones para que GitHub compile el APK.
+
+## Opción A: que GitHub lo compile (sin instalar nada)
+
+1. Crea una cuenta en github.com si no tienes.
+2. Crea un repositorio nuevo (botón **New**). Nombre: `calistenia`. Puede ser privado.
+3. En el repositorio vacío, toca **uploading an existing file** y arrastra **todo el contenido** de esta carpeta
+   (`www`, `assets`, `package.json`, `package-lock.json`, `capacitor.config.json`, `LEEME.md`, `.gitignore`). Guarda con **Commit changes**.
+4. Crea el archivo del flujo: **Add file → Create new file**. En el nombre escribe exactamente
+   `.github/workflows/compilar-apk.yml` y pega dentro el contenido del archivo `compilar-apk.yml` de esta carpeta.
+   Guarda con **Commit changes**. (Este paso es necesario porque las carpetas que empiezan con punto a veces no se suben al arrastrar.)
+5. Ve a la pestaña **Actions**. Verás "Compilar APK" corriendo (tarda 4–6 min). Si no arranca, ábrelo y toca **Run workflow**.
+6. Cuando salga la palomita verde, entra a esa ejecución y descarga **Calistenia-en-casa-apk** (viene en .zip; adentro está el `.apk`).
+7. Pasa el `.apk` a tu celular, ábrelo y permite **instalar apps de fuentes desconocidas**.
+   Si Play Protect avisa, elige **Instalar de todos modos** (pasa con cualquier APK que no viene de la Play Store).
+
+Cada vez que cambies `www/index.html` en GitHub, se compila un APK nuevo solo.
+
+## Opción B: en tu computadora con Android Studio
+
+Necesitas Node.js 20+ y Android Studio.
+
+```
+npm install
+npx cap add android
+npx capacitor-assets generate --android
+npx cap open android
+```
+
+En Android Studio: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
+
+## Notas
+
+- Es un APK de depuración: sirve para instalarlo tú. Para subirlo a la Play Store hace falta firmarlo con tu propia llave.
+- La app del teléfono guarda en el teléfono. No se sincroniza con la versión que abres en Claude: son datos separados.
+- El botón Atrás de Android te regresa a "Hoy"; en un entrenamiento no cierra la app por accidente.
