@@ -1,6 +1,6 @@
 {
   "appId": "mx.calistenia.encasa",
-  "appName": "Calistenia en casa",
+  "appName": "Ejercicio",
   "webDir": "www",
   "android": { "backgroundColor": "#121316" }
 }
