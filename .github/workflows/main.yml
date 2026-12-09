@@ -23,6 +23,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Revisar Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
@@ -45,13 +48,19 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon --refresh-dependencies && exit 0
+            echo "Intento $i falló; reintento en 30 s"
+            sleep 30
+          done
+          echo "::error::No se pudo compilar después de 3 intentos. Busca 'What went wrong' en este paso."
+          exit 1
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Calistenia-en-casa.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ejercicio.apk
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
-          name: Calistenia-en-casa-apk
-          path: Calistenia-en-casa.apk
+          name: Ejercicio-apk
+          path: Ejercicio.apk
