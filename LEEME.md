@@ -1,4 +1,4 @@
-# Calistenia en casa · versión Android
+# Ejercicio · versión Android
 
 Esta carpeta es tu app lista para convertirse en APK.
 
@@ -40,3 +40,16 @@ En Android Studio: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
 - Es un APK de depuración: sirve para instalarlo tú. Para subirlo a la Play Store hace falta firmarlo con tu propia llave.
 - La app del teléfono guarda en el teléfono. No se sincroniza con la versión que abres en Claude: son datos separados.
 - El botón Atrás de Android te regresa a "Hoy"; en un entrenamiento no cierra la app por accidente.
+
+## Actualizar sin perder datos
+
+- Cada APK se firma con la misma llave (`firma/debug.keystore`) y sube su número de versión solo
+  (versión 1.N, donde N es el número de compilación en Actions). Así Android deja instalar el APK
+  nuevo encima del anterior y conserva tus datos.
+- La primera vez que instales un APK con esta firma fija tendrás que desinstalar el anterior
+  (venía firmado con una llave distinta). Antes de hacerlo, guarda un respaldo: en la app,
+  Coach → Tus datos → Copiar respaldo o Guardar como archivo. Después restáuralo desde ahí mismo.
+- No cambies `appId` en `capacitor.config.json` ni borres la carpeta `firma`: cualquiera de los dos
+  cambios obliga a desinstalar.
+- La llave es de depuración y está en el repositorio, así que solo sirve para instalar el APK tú mismo,
+  no para publicar en la Play Store.

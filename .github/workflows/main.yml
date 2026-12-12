@@ -44,6 +44,17 @@ jobs:
       - name: Copiar la app al proyecto
         run: npx cap sync android
 
+      - name: Número de versión
+        run: |
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
+      - name: Usar siempre la misma firma
+        run: |
+          mkdir -p ~/.android
+          cp firma/debug.keystore ~/.android/debug.keystore
+
       - name: Compilar APK
         working-directory: android
         run: |
@@ -58,6 +69,11 @@ jobs:
 
       - name: Renombrar APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Ejercicio.apk
+
+      - name: Revisar firma
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs Ejercicio.apk | grep -i "SHA-256"
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
