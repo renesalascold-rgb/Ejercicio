@@ -39,7 +39,7 @@ jobs:
 
       - name: Generar ícono y pantalla de inicio
         continue-on-error: true
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#ff5a36' --iconBackgroundColorDark '#ff5a36' --splashBackgroundColor '#121316' --splashBackgroundColorDark '#121316'
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#3567fd' --iconBackgroundColorDark '#3567fd' --splashBackgroundColor '#3567fd' --splashBackgroundColorDark '#3567fd'
 
       - name: Copiar la app al proyecto
         run: npx cap sync android

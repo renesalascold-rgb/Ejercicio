@@ -2,5 +2,5 @@
   "appId": "mx.calistenia.encasa",
   "appName": "Ejercicio",
   "webDir": "www",
-  "android": { "backgroundColor": "#121316" }
+  "android": { "backgroundColor": "#3567fd" }
 }
