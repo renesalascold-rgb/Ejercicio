@@ -3,8 +3,9 @@
 Esta carpeta es tu app lista para convertirse en APK.
 
 - `www/index.html`: la app (funciona sin internet y guarda tus datos en el teléfono).
-- `assets/`: ícono y pantalla de inicio.
-- `.github/workflows/compilar-apk.yml`: instrucciones para que GitHub compile el APK.
+- `assets/`: ícono y pantalla de carga.
+- `plugins/widgets/`: los widgets para la pantalla de inicio del celular ("Toca hoy" y "Racha").
+- `.github/workflows/main.yml`: instrucciones para que GitHub compile el APK.
 
 ## Opción A: que GitHub lo compile (sin instalar nada)
 
@@ -34,6 +35,18 @@ npx cap open android
 ```
 
 En Android Studio: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
+
+## Widgets
+
+Hay de dos tipos:
+
+- **Dentro de la app:** el tablero de la pestaña Hoy. Con "Editar widgets" se ordenan, cambian de tamaño, se quitan y se agregan.
+  Cada uno vive en `WDG` dentro de `www/index.html`.
+- **En la pantalla de inicio del celular:** "Toca hoy" (tu rutina, tu racha y un botón que empieza el entrenamiento) y "Racha".
+  Se ponen desde "Editar widgets", sección "En la pantalla de inicio", o manteniendo pulsado un espacio vacío del inicio y tocando Widgets.
+  Capacitor los detecta solo al compilar; no hay que copiar nada a mano.
+
+El estilo de la app se elige en Apariencia (el botón de la paleta): Agresivo, Suave, Contorno o Bloques.
 
 ## Notas
 

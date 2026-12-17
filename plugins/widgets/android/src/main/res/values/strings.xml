@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ejw_hoy">Toca hoy</string>
+    <string name="ejw_racha">Racha</string>
+    <string name="ejw_hoy_d">Tu rutina de hoy, tu racha y un botón para entrenar</string>
+    <string name="ejw_racha_d">Tus días seguidos y cuánto te queda para no romperlos</string>
+    <string name="ejw_entrenar">Entrenar</string>
+    <string name="ejw_abrir">Abrir Ejercicio</string>
+</resources>

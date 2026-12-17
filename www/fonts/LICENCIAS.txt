@@ -1,0 +1,10 @@
+Tipografías incluidas en la app. Todas usan la licencia SIL Open Font License 1.1
+(https://openfontlicense.org), que permite usarlas e incluirlas en apps, también en apps de paga o con anuncios.
+
+Anybody   Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Archivo   Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Sora      Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+Inter     Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Los archivos plugins/widgets/android/src/main/assets/widgets/letra*.ttf son recortes de Anybody
+y texto.ttf es un recorte de Archivo, con la misma licencia.
