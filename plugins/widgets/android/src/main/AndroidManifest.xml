@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Escanear el código QR de otra persona en Amigos (la pide Capacitor la primera vez que se abre la cámara) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application>
+        <receiver
+            android:name="mx.calistenia.widgets.HoyWidget"
+            android:exported="false"
+            android:label="@string/ejw_hoy">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ejw_hoy" />
+        </receiver>
+        <receiver
+            android:name="mx.calistenia.widgets.RachaWidget"
+            android:exported="false"
+            android:label="@string/ejw_racha">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ejw_racha" />
+        </receiver>
+    </application>
+</manifest>

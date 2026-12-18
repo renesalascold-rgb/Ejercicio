@@ -3,8 +3,10 @@
 Esta carpeta es tu app lista para convertirse en APK.
 
 - `www/index.html`: la app (funciona sin internet y guarda tus datos en el teléfono).
-- `assets/`: ícono y pantalla de inicio.
-- `.github/workflows/compilar-apk.yml`: instrucciones para que GitHub compile el APK.
+- `assets/`: ícono y pantalla de carga.
+- `www/vendor/`: las dos librerías de los códigos QR (una los dibuja y otra los lee), con sus licencias en `LICENCIAS.txt`.
+- `plugins/widgets/`: los widgets para la pantalla de inicio del celular ("Toca hoy" y "Racha"). También pide el permiso de cámara para escanear códigos.
+- `.github/workflows/main.yml`: instrucciones para que GitHub compile el APK.
 
 ## Opción A: que GitHub lo compile (sin instalar nada)
 
@@ -34,6 +36,30 @@ npx cap open android
 ```
 
 En Android Studio: **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
+
+## Widgets
+
+Hay de dos tipos:
+
+- **Dentro de la app:** el tablero de la pestaña Hoy. Con "Editar widgets" se ordenan, cambian de tamaño, se quitan y se agregan.
+  Cada uno vive en `WDG` dentro de `www/index.html`.
+- **En la pantalla de inicio del celular:** "Toca hoy" (tu rutina, tu racha y un botón que empieza el entrenamiento) y "Racha".
+  Se ponen desde "Editar widgets", sección "En la pantalla de inicio", o manteniendo pulsado un espacio vacío del inicio y tocando Widgets.
+  Capacitor los detecta solo al compilar; no hay que copiar nada a mano.
+
+El estilo de la app se elige en Apariencia (el botón de la paleta): Agresivo, Suave, Contorno o Bloques.
+Las animaciones de cómic se apagan en Apariencia › Animaciones.
+
+## Perfiles para conocer gente del gym
+
+En Amigos está tu perfil: un avatar que armas (piel, pelo, ojos, boca, barba, extras, ropa y fondo), tu nombre, una frase de hasta 100 letras
+y hasta 3 medallas de profesión. El metal de cada medalla dice qué tanto: bronce si lo estudias, plata si trabajas en eso, oro si llevas años.
+
+- **Mi código** muestra un código QR con tu perfil. La otra persona lo lee con **Escanear** y te agrega a sus amigos con tu tarjeta.
+  Para que ella también quede en tu teléfono, tú escaneas el suyo.
+- Si la cámara no abre, se puede elegir una foto del código, o mandarse la invitación por WhatsApp y pegarla en Amigos › Pegar código.
+- No hay servidor: el perfil solo sale del teléfono dentro del código o de la invitación.
+- La primera vez que se abre Escanear, Android pide permiso para usar la cámara.
 
 ## Notas
 
