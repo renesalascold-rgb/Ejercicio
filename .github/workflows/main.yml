@@ -68,15 +68,15 @@ jobs:
           exit 1
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ejercicio.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Rep.apk
 
       - name: Revisar firma
         run: |
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
-          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs Ejercicio.apk | grep -i "SHA-256"
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs Rep.apk | grep -i "SHA-256"
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ejercicio-apk
-          path: Ejercicio.apk
+          name: Rep-apk
+          path: Rep.apk

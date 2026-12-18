@@ -1,4 +1,4 @@
-# Ejercicio · versión Android
+# Rep · versión Android
 
 Esta carpeta es tu app lista para convertirse en APK.
 
@@ -16,7 +16,7 @@ Esta carpeta es tu app lista para convertirse en APK.
    `.github/workflows/compilar-apk.yml` y pega dentro el contenido del archivo `compilar-apk.yml` de esta carpeta.
    Guarda con **Commit changes**. (Este paso es necesario porque las carpetas que empiezan con punto a veces no se suben al arrastrar.)
 5. Ve a la pestaña **Actions**. Verás "Compilar APK" corriendo (tarda 4–6 min). Si no arranca, ábrelo y toca **Run workflow**.
-6. Cuando salga la palomita verde, entra a esa ejecución y descarga **Calistenia-en-casa-apk** (viene en .zip; adentro está el `.apk`).
+6. Cuando salga la palomita verde, entra a esa ejecución y descarga **Rep-apk** (viene en .zip; adentro está el `.apk`).
 7. Pasa el `.apk` a tu celular, ábrelo y permite **instalar apps de fuentes desconocidas**.
    Si Play Protect avisa, elige **Instalar de todos modos** (pasa con cualquier APK que no viene de la Play Store).
 

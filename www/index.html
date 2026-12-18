@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f9fd">
-<title>Ejercicio</title>
+<title>Rep</title>
 <meta name="claude:search" content="App personal de ejercicio para el celular: rutinas de calistenia, barra y gimnasio con figuras animadas, máquinas de pierna, poleas y barra Z, buscador de ejercicios con filtros por equipo y músculo, registro de cada serie con repeticiones, kilos y esfuerzo, hábitos diarios, peso corporal y gráficas de progreso. Un coach integrado analiza el historial y sugiere cuándo subir peso o repeticiones, qué rutina toca hoy y cómo equilibrar los músculos. Parecida a una app de entrenamiento tipo Strong o Hevy con tracker de hábitos.">
 <style>
 /* VOICE: entrenador de bolsillo, directo y con energía, sin ruido.
@@ -714,16 +714,16 @@ const NET={async send(text,blob){const C=window.Capacitor&&window.Capacitor.Plug
   if(navigator.share){const f=blob&&new File([blob],'foto-gym.jpg',{type:'image/jpeg'});if(f&&navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({text,files:[f]});else await navigator.share({text});return}}
  catch(e){if(/cancel|abort/i.test(String(e&&(e.message||e.name))))return}
  try{await navigator.clipboard.writeText(text);SOC.msg='Mensaje copiado. Pégalo en el chat de tu amigo'+(blob?' y adjunta tu foto.':'.')}catch(e){SOC.msg='Copia el mensaje de abajo y mándalo a tu amigo.'}SOC.show=true}};
-const reqText=k=>`${myName()} entrenó ${kTxt(k)} y te manda su foto del gym. Para confirmarle su racha, copia este mensaje completo y pégalo en la app Ejercicio (Amigos > Pegar código).\n\n${enc(Object.assign(head('r'),{k,x:S.social.req[k].x}))}`;
+const reqText=k=>`${myName()} entrenó ${kTxt(k)} y te manda su foto del gym. Para confirmarle su racha, copia este mensaje completo y pégalo en la app Rep (Amigos > Pegar código).\n\n${enc(Object.assign(head('r'),{k,x:S.social.req[k].x}))}`;
 async function gSend(file){if(SOC.busy)return;SOC.busy=true;SOC.msg='';try{const k=today();let b=null;if(file){b=await shrink(file);await pTx('readwrite',o=>o.put(b,'gym'));S.social.gk=k}else if(S.social.gk===k)b=await pTx('readonly',o=>o.get('gym'));
   if(!S.social.req[k])S.social.req[k]={x:nid(),at:Date.now()};commit();render();await NET.send(reqText(k),b)}catch(e){SOC.msg='No se pudo preparar la foto. Intenta de nuevo.'}SOC.busy=false;if(tab==='amigos')render()}
-function socIn(text){const m=dec(text),X=S.social;if(!m)return 'No encontré un código de Ejercicio en ese texto. Copia el mensaje completo de tu amigo.';if(m.i===X.id)return 'Ese código es tuyo. Mándaselo a tu amigo para que lo pegue en su app.';
+function socIn(text){const m=dec(text),X=S.social;if(!m)return 'No encontré un código de Rep en ese texto. Copia el mensaje completo de tu amigo.';if(m.i===X.id)return 'Ese código es tuyo. Mándaselo a tu amigo para que lo pegue en su app.';
  const nm=String(m.n||'').slice(0,30)||'Amigo',isNew=!X.fr[m.i],f=X.fr[m.i]||(X.fr[m.i]={at:Date.now()});f.n=nm;if(Array.isArray(m.s)){f.st=m.s.slice(0,3).map(v=>Math.max(0,Math.min(99999,+v||0)));f.sa=Date.now()}
  let r=isNew?`Agregaste a ${nm} a tus amigos.`:`Datos de ${nm} actualizados.`;
  if(m.t==='r'&&/^\d{4}-\d\d-\d\d$/.test(m.k||'')){if(dAgo(m.k)>2||dAgo(m.k)<-1)r=`La foto de ${nm} es de hace más de 2 días y ya no se puede confirmar.`;else if((X.gave[m.i]||[]).includes(m.k))r=`Ya habías confirmado a ${nm} ese día. Si no le llegó, usa "Reenviar confirmación".`;else{X.inbox=X.inbox.filter(q=>!(q.i===m.i&&q.k===m.k));X.inbox.push({i:m.i,k:m.k,x:String(m.x||'').slice(0,12)});r=`${nm} te mandó su foto de ${kTxt(m.k)}. Revísala y confírmala aquí abajo.`}}
  if(m.t==='c'){const q=X.req[m.k];if(m.to!==X.id||!q||q.x!==m.x)r='Esa confirmación no coincide con ninguna foto tuya. Pide a tu amigo que confirme tu mensaje más reciente.';else{const L=X.ok[m.k]||(X.ok[m.k]=[]);if(!L.includes(m.i)){L.push(m.i);hap('MEDIUM')}r=`¡${nm} confirmó tu entrenamiento de ${kTxt(m.k)}! Tu racha confirmada va en ${cStreak()} ${cStreak()===1?'día':'días'}.`}}
  commit();return r}
-const confText=(i,k,x)=>`${myName()} confirmó tu entrenamiento de ${fS.format(parse(k))}. Copia este mensaje completo y pégalo en la app Ejercicio (Amigos > Pegar código) para sumar tu racha.\n\n${enc(Object.assign(head('c'),{to:i,k,x}))}`;
+const confText=(i,k,x)=>`${myName()} confirmó tu entrenamiento de ${fS.format(parse(k))}. Copia este mensaje completo y pégalo en la app Rep (Amigos > Pegar código) para sumar tu racha.\n\n${enc(Object.assign(head('c'),{to:i,k,x}))}`;
 async function socConfirm(n){const X=S.social,q=X.inbox[n];if(!q)return;X.inbox.splice(n,1);const g=X.gave[q.i]||(X.gave[q.i]=[]);if(!g.includes(q.k))g.push(q.k);X.lastc={i:q.i,k:q.k,x:q.x};commit();render();await NET.send(confText(q.i,q.k,q.x));if(tab==='amigos')render()}
 const fName=i=>esc((S.social.fr[i]||{}).n||'Amigo');
 V.amigos=()=>{const X=S.social,k=today(),n=cStreak(),sent=!!X.req[k],ok=X.ok[k]||[],fr=Object.keys(X.fr),P=S.profile;let h='<section>';
@@ -994,7 +994,7 @@ case'startg':startWk(false);return;
  case'socok':socConfirm(i);return;
  case'socno':S.social.inbox.splice(i,1);commit();break;
  case'socagain':{const c=S.social.lastc;if(c)NET.send(confText(c.i,c.k,c.x)).then(()=>{if(tab==='amigos')render()});return}
- case'socinv':NET.send(`Agrégame en la app Ejercicio para llevar rachas del gym juntos. Copia este mensaje completo y pégalo en Amigos > Pegar código.\n\n${enc(head('i'))}`).then(()=>{if(tab==='amigos')render()});return;
+ case'socinv':NET.send(`Agrégame en la app Rep para llevar rachas del gym juntos. Copia este mensaje completo y pégalo en Amigos > Pegar código.\n\n${enc(head('i'))}`).then(()=>{if(tab==='amigos')render()});return;
  case'socdel':{if(keep!=='f'+id){pend='f'+id;break}delete S.social.fr[id];delete S.social.gave[id];S.social.inbox=S.social.inbox.filter(q=>q.i!==id);commit();break}
  case'soccopy':{try{navigator.clipboard.writeText(SOC.last).then(()=>{SOC.msg='Mensaje copiado.';render()},()=>{const x=$('#socout');if(x){x.focus();x.select()}})}catch(e){}return}
  case'hishop':hiClose();tab='tienda';render();scrollTo(0,0);return;
