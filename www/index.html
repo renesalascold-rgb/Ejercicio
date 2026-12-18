@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ft);over
 h1,h2,h3,.num{font-family:var(--fd);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.02em}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--sf);padding:0 16px;font-weight:600;transition:transform .12s}
+a.big{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;text-decoration:none;border:1.5px solid transparent}a.big svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button:active{transform:scale(.97)}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mut{color:var(--mut)}.small{font-size:14px}
@@ -614,6 +615,7 @@ button.wdg:active,label.wdg:active{transform:scale(.985)}label.wdg{cursor:pointe
 
 <script>
 {
+const KOFI='https://ko-fi.com/srcoldplaysp';
 const STD='50 18 50 28 50 55 51 72 50 90 49 72 48 90 52 42 53 55 48 42 47 55',BAR='<path class="pr" d="M20 10H80"/>';
 const PUA='80 52 72 56 42 71 26 79 12 86 27 79 13 86 73 73 72 89 74 73 73 89',PUB='80 76 72 78 42 82 26 85 12 88 27 85 13 88 64 72 72 89 65 72 73 89';
 const DGA='50 21 50 30 50 57 48 73 47 88 52 73 53 88 45 20 42 10 55 20 58 10',DGB='50 6 50 16 50 43 47 58 49 74 53 58 51 74 38 22 42 10 62 22 58 10';
@@ -1601,6 +1603,7 @@ V.coach=()=>{const P=S.profile,C=coach();ACTS=[];
  <details class="bkp"><summary>Restaurar pegando el texto del respaldo</summary><textarea id="bktxt" rows="4" placeholder="Pega aquí el respaldo que copiaste" aria-label="Texto del respaldo"></textarea><button class="ghost" data-a="bkpaste">Revisar respaldo</button></details>
  ${BK.pend?`<div class="bkc"><b>Respaldo listo para restaurar</b><p class="small" style="margin:4px 0 10px">${esc(BK.info)}. Esto reemplaza todos tus datos actuales de esta app.</p><div class="row"><button class="go sm" data-a="bkapply">Reemplazar mis datos</button><button class="ghost" data-a="bkcancel">Cancelar</button></div></div>`:''}
  ${BK.msg?`<p class="done2" role="status">${esc(BK.msg)}</p>`:''}</div></section>`;
+ h+=`<section class="sec" id="apoyo"><h3 class="sh">Apoya a Rep</h3><div class="rc prof"><p class="mut small" style="margin:0 0 10px">Rep es gratis. Si te sirve, puedes invitarme un café en Ko-fi para que siga mejorándola.</p><a class="big" href="${KOFI}" target="_blank" rel="noopener" aria-label="Donar en Ko-fi (abre el navegador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5v2M12 3.5v2"/></svg>Donar en Ko-fi</a></div></section>`;
  h+=`<section class="sec"><details class="exc"><summary style="grid-template-columns:minmax(0,1fr) 22px;padding:14px 16px"><b>Cómo decide el coach</b>${CHV}</summary><div class="cue" style="padding:0 16px 16px"><p><b>Progresión:</b> si cumples tus reps en todas las series 2 sesiones seguidas sin que se sienta al límite, sugiere subir reps, segundos o peso según tu objetivo; si ya haces muchas reps, una variante más difícil.</p><p><b>Ajuste:</b> si la mitad de las series se quedan cortas o marcas "Al límite" varias veces, sugiere bajar.</p><p><b>Estancamiento:</b> 3 sesiones sin superar tu 1RM estimado → semana de descarga.</p><p><b>Qué toca hoy:</b> la rutina que hace más tiempo no haces y que no repite los músculos de ayer; si llevas 4 días seguidos o vienes cansado, sugiere descansar.</p><p><b>Equilibrio:</b> compara series de empuje y jalón, tren superior e inferior, y core en los últimos 7 días.</p><p style="margin:0"><b>Constancia, horario y peso:</b> tu meta semanal, cuándo sueles entrenar y cómo cambia tu peso.</p></div></details></section>`;
  return h};
 
