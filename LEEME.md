@@ -24,6 +24,11 @@ Esta carpeta es tu app lista para convertirse en APK.
 
 Cada vez que cambies `www/index.html` en GitHub, se compila un APK nuevo solo.
 
+Además, cada compilación publica un **release** (v1.N) con el `Rep.apk` adjunto. Este enlace siempre baja la versión más nueva,
+sirve para compartirlo en tu perfil:
+
+https://github.com/renesalascold-rgb/ejercicio/releases/latest/download/Rep.apk
+
 ## Opción B: en tu computadora con Android Studio
 
 Necesitas Node.js 20+ y Android Studio.

@@ -8,6 +8,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Descargar código
         uses: actions/checkout@v5
@@ -80,3 +82,21 @@ jobs:
         with:
           name: Rep-apk
           path: Rep.apk
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.${{ github.run_number }}"
+          {
+            echo "$(git log -1 --pretty=%B)"
+            echo
+            echo "## Cómo instalar"
+            echo "1. Descarga **Rep.apk** (abajo, en Assets) desde el celular."
+            echo "2. Ábrelo y permite instalar apps de fuentes desconocidas."
+            echo "3. Si Play Protect avisa, elige Instalar de todos modos."
+            echo
+            echo "Se instala encima de la versión anterior y conserva tus datos."
+          } > notas.md
+          gh release create "$TAG" Rep.apk --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Rep $TAG" --notes-file notas.md --latest \
+            || gh release upload "$TAG" Rep.apk --repo "${{ github.repository }}" --clobber
